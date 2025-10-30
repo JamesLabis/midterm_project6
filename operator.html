@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+      <meta charset="UTF-8">
+      <title>OPERATOR</title>
+      <link rel="stylesheet" href="operator.css">
+</head>
+<body>
+      <h1>OPERATOR NUMBERS</h1>
+    <form>
+        <label>Enter 1st Num:</label><br>
+        <input type="number" name="firstNumber"><br><br>
+
+        <label>Enter Operator:</label><br>
+        <input type="text" name="operator"><br><br>
+
+        <label>Enter 2nd Num:</label><br>
+        <input type="number" name="secondNumber"><br><br>
+
+        <input type="button" value="Compute" onclick="computeResult()">
+    </form>
+    <p id="result"></p>
+    
+
+    
+<script>
+      function computeResult() {
+    var num1 = parseFloat(document.getElementsByName('firstNumber')[0].value);
+    var operator = document.getElementsByName('operator')[0].value;
+    var num2 = parseFloat(document.getElementsByName('secondNumber')[0].value);
+    var result;
+
+    switch (operator) {
+        case '+':
+            result = num1 + num2;
+            break;
+        case '-':
+            result = num1 - num2;
+            break;
+        case '*':
+            result = num1 * num2;
+            break;
+        case '/':
+            if (num2 !== 0) {
+                result = num1 / num2;
+            } else {
+                result = "Cannot divide by zero";
+            }
+            break;
+        default:
+            result = "Invalid operator";
+    }
+
+    document.getElementById('result').innerText = "Result: " + result;
+}
+      
+</script>
+  
+</body>
+</html>
